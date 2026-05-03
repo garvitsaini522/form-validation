@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Form Validation | Student Project</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .container {
+      background: white;
+      max-width: 550px;
+      width: 100%;
+      border-radius: 20px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+      overflow: hidden;
+    }
+
+    .header {
+      background: #2c3e50;
+      color: white;
+      padding: 25px;
+      text-align: center;
+    }
+
+    .header h1 {
+      font-size: 28px;
+      margin-bottom: 5px;
+    }
+
+    .header p {
+      opacity: 0.8;
+      font-size: 14px;
+    }
+
+    .form-box {
+      padding: 30px;
+    }
+
+    .input-field {
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+      color: #333;
+      font-size: 14px;
+    }
+
+    .required {
+      color: #e74c3c;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 12px 15px;
+      border: 2px solid #ddd;
+      border-radius: 10px;
+      font-size: 14px;
+      transition: all 0.3s;
+      outline: none;
+    }
+
+    input:focus, select:focus {
+      border-color: #667eea;
+    }
+
+    input.valid, select.valid {
+      border-color: #27ae60;
+      background-color: #e8f8f5;
+    }
+
+    input.invalid, select.invalid {
+      border-color: #e74c3c;
+      background-color: #fef9e7;
+    }
+
+    .error-msg {
+      color: #e74c3c;
+      font-size: 12px;
+      margin-top: 5px;
+      margin-left: 5px;
+    }
+
+    .success-msg {
+      color: #27ae60;
+      font-size: 12px;
+      margin-top: 5px;
+      margin-left: 5px;
+    }
+
+    .row {
+      display: flex;
+      gap: 15px;
+    }
+
+    .row .input-field {
+      flex: 1;
+    }
+
+    .checkbox-field {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #f8f9fa;
+      padding: 12px;
+      border-radius: 10px;
+      margin-bottom: 20px;
+    }
+
+    .checkbox-field input {
+      width: auto;
+      width: 18px;
+      height: 18px;
+    }
+
+    .checkbox-field label {
+      margin-bottom: 0;
+      cursor: pointer;
+    }
+
+    button {
+      width: 100%;
+      padding: 14px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+    }
+
+    button:active {
+      transform: translateY(0);
+    }
+
+    .success-box {
+      background: #d4edda;
+      color: #155724;
+      padding: 15px;
+      border-radius: 10px;
+      margin-top: 20px;
+      display: none;
+      text-align: center;
+      font-weight: bold;
+    }
+
+    .success-box.show {
+      display: block;
+    }
+
+    @media (max-width: 500px) {
+      .row {
+        flex-direction: column;
+        gap: 0;
+      }
+      .form-box {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <div class="header">
+    <h1>📝 Registration Form</h1>
+    <p>Please fill all fields correctly</p>
+  </div>
+
+  <div class="form-box">
+    <form id="registerForm">
+      <div class="input-field">
+        <label>Full Name <span class="required">*</span></label>
+        <input type="text" id="fullname" placeholder="Enter your full name">
+        <div id="nameError" class="error-msg"></div>
+      </div>
+
+      <div class="input-field">
+        <label>Email Address <span class="required">*</span></label>
+        <input type="email" id="email" placeholder="example@domain.com">
+        <div id="emailError" class="error-msg"></div>
+      </div>
+
+      <div class="row">
+        <div class="input-field">
+          <label>Password <span class="required">*</span></label>
+          <input type="password" id="password" placeholder="Min 8 characters">
+          <div id="passwordError" class="error-msg"></div>
+        </div>
+
+        <div class="input-field">
+          <label>Confirm Password <span class="required">*</span></label>
+          <input type="password" id="confirmPwd" placeholder="Re-enter password">
+          <div id="confirmError" class="error-msg"></div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="input-field">
+          <label>Age <span class="required">*</span></label>
+          <select id="age">
+            <option value="">Select age</option>
+            <option value="17">Under 18</option>
+            <option value="18">18 years</option>
+            <option value="20">20 years</option>
+            <option value="25">25 years</option>
+            <option value="30">30+ years</option>
+          </select>
+          <div id="ageError" class="error-msg"></div>
+        </div>
+
+        <div class="input-field">
+          <label>Country <span class="required">*</span></label>
+          <select id="country">
+            <option value="">Select country</option>
+            <option value="USA">United States</option>
+            <option value="UK">United Kingdom</option>
+            <option value="Canada">Canada</option>
+            <option value="India">India</option>
+            <option value="Australia">Australia</option>
+          </select>
+          <div id="countryError" class="error-msg"></div>
+        </div>
+      </div>
+
+      <div class="checkbox-field">
+        <input type="checkbox" id="terms">
+        <label>I agree to the Terms & Conditions <span class="required">*</span></label>
+      </div>
+      <div id="termsError" class="error-msg" style="margin-top: -10px; margin-bottom: 10px;"></div>
+
+      <button type="submit">Submit Form ✅</button>
+      
+      <div id="successBox" class="success-box">
+        🎉 Form submitted successfully! All fields are valid.
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+  const fullname = document.getElementById('fullname');
+  const email = document.getElementById('email');
+  const password = document.getElementById('password');
+  const confirmPwd = document.getElementById('confirmPwd');
+  const age = document.getElementById('age');
+  const country = document.getElementById('country');
+  const terms = document.getElementById('terms');
+
+  const nameError = document.getElementById('nameError');
+  const emailError = document.getElementById('emailError');
+  const passwordError = document.getElementById('passwordError');
+  const confirmError = document.getElementById('confirmError');
+  const ageError = document.getElementById('ageError');
+  const countryError = document.getElementById('countryError');
+  const termsError = document.getElementById('termsError');
+  const successBox = document.getElementById('successBox');
+
+  function showError(element, errorDiv, message) {
+    element.classList.add('invalid');
+    element.classList.remove('valid');
+    errorDiv.innerHTML = message;
+    errorDiv.classList.remove('success-msg');
+    errorDiv.classList.add('error-msg');
+  }
+
+  function showSuccess(element, errorDiv, message) {
+    element.classList.add('valid');
+    element.classList.remove('invalid');
+    errorDiv.innerHTML = message;
+    errorDiv.classList.remove('error-msg');
+    errorDiv.classList.add('success-msg');
+  }
+
+  function validateName() {
+    const name = fullname.value.trim();
+    if (name === '') {
+      showError(fullname, nameError, '❌ Name is required');
+      return false;
+    }
+    if (name.length < 3) {
+      showError(fullname, nameError, '❌ Name must be at least 3 characters');
+      return false;
+    }
+    const nameRegex = /^[A-Za-z\s]+$/;
+    if (!nameRegex.test(name)) {
+      showError(fullname, nameError, '❌ Only letters and spaces allowed');
+      return false;
+    }
+    showSuccess(fullname, nameError, '✓ Valid name');
+    return true;
+  }
+
+  function validateEmail() {
+    const emailValue = email.value.trim();
+    if (emailValue === '') {
+      showError(email, emailError, '❌ Email is required');
+      return false;
+    }
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(emailValue)) {
+      showError(email, emailError, '❌ Enter valid email (e.g., name@domain.com)');
+      return false;
+    }
+    showSuccess(email, emailError, '✓ Valid email');
+    return true;
+  }
+
+  function validatePassword() {
+    const pwd = password.value;
+    if (pwd === '') {
+      showError(password, passwordError, '❌ Password is required');
+      return false;
+    }
+    if (pwd.length < 8) {
+      showError(password, passwordError, '❌ Password must be at least 8 characters');
+      return false;
+    }
+    const hasUpper = /[A-Z]/.test(pwd);
+    const hasNumber = /[0-9]/.test(pwd);
+    if (!hasUpper || !hasNumber) {
+      showError(password, passwordError, '❌ Password must have 1 uppercase & 1 number');
+      return false;
+    }
+    showSuccess(password, passwordError, '✓ Strong password');
+    return true;
+  }
+
+  function validateConfirm() {
+    const pwd = password.value;
+    const confirm = confirmPwd.value;
+    if (confirm === '') {
+      showError(confirmPwd, confirmError, '❌ Please confirm your password');
+      return false;
+    }
+    if (pwd !== confirm) {
+      showError(confirmPwd, confirmError, '❌ Passwords do not match');
+      return false;
+    }
+    showSuccess(confirmPwd, confirmError, '✓ Passwords match');
+    return true;
+  }
+
+  function validateAge() {
+    const ageValue = age.value;
+    if (ageValue === '') {
+      showError(age, ageError, '❌ Please select your age');
+      return false;
+    }
+    if (ageValue === '17') {
+      showError(age, ageError, '❌ You must be 18 years or older');
+      return false;
+    }
+    showSuccess(age, ageError, '✓ Age verified');
+    return true;
+  }
+
+  function validateCountry() {
+    const countryValue = country.value;
+    if (countryValue === '') {
+      showError(country, countryError, '❌ Please select your country');
+      return false;
+    }
+    showSuccess(country, countryError, '✓ Country selected');
+    return true;
+  }
+
+  function validateTerms() {
+    if (!terms.checked) {
+      termsError.innerHTML = '❌ You must accept Terms & Conditions';
+      termsError.classList.remove('success-msg');
+      termsError.classList.add('error-msg');
+      return false;
+    }
+    termsError.innerHTML = '✓ Terms accepted';
+    termsError.classList.remove('error-msg');
+    termsError.classList.add('success-msg');
+    return true;
+  }
+
+  function validateForm() {
+    const isNameValid = validateName();
+    const isEmailValid = validateEmail();
+    const isPasswordValid = validatePassword();
+    const isConfirmValid = validateConfirm();
+    const isAgeValid = validateAge();
+    const isCountryValid = validateCountry();
+    const isTermsValid = validateTerms();
+
+    return isNameValid && isEmailValid && isPasswordValid && isConfirmValid && isAgeValid && isCountryValid && isTermsValid;
+  }
+
+  fullname.addEventListener('input', validateName);
+  email.addEventListener('input', validateEmail);
+  password.addEventListener('input', function() {
+    validatePassword();
+    if (confirmPwd.value) validateConfirm();
+  });
+  confirmPwd.addEventListener('input', validateConfirm);
+  age.addEventListener('change', validateAge);
+  country.addEventListener('change', validateCountry);
+  terms.addEventListener('change', validateTerms);
+
+  document.getElementById('registerForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    if (validateForm()) {
+      successBox.classList.add('show');
+      setTimeout(() => {
+        successBox.classList.remove('show');
+      }, 3000);
+      this.reset();
+      document.querySelectorAll('input, select').forEach(el => {
+        el.classList.remove('valid', 'invalid');
+      });
+      document.querySelectorAll('.error-msg, .success-msg').forEach(el => {
+        el.innerHTML = '';
+        el.classList.remove('success-msg', 'error-msg');
+      });
+    } else {
+      successBox.classList.remove('show');
+    }
+  });
+</script>
+
+</body>
+</html>
